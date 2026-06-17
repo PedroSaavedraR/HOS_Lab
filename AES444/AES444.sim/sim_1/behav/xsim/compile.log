@@ -1,0 +1,13 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/hspra009/AES444/AES444.srcs/sources_1/new/AES.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AES
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/hspra009/AES444/AES444.srcs/sources_1/new/AESRound.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESRound
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/hspra009/AES444/AES444.srcs/sources_1/new/MixColumns.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MixColumns
+INFO: [VRFC 10-311] analyzing module Overflow
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/hspra009/AES444/AES444.srcs/sources_1/new/SubBztes.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module SubBytes
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/hspra009/AES444/AES444.srcs/sources_1/new/keySchedule.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module keySchedule
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/hspra009/AES444/AES444.srcs/sim_1/new/AES_Sim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AES_Sim

@@ -1,0 +1,12 @@
+
+{ 
+    crc :  2019842914236198461  , 
+    ccp_crc :  0  , 
+    cmdline : " -wto 6f15ff0778804f0ba3f2403ef040c9eb --incr --debug typical --relax --mt 8 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot MixColumns_Sim_behav xil_defaultlib.MixColumns_Sim xil_defaultlib.glbl" , 
+    buildDate : "Dec 15 2017" , 
+    buildTime : "20:57:24" , 
+    linkCmd : "/usr/bin/gcc -Wa,-W  -O -fPIC  -m64  -Wl,--unresolved-symbols=ignore-all  -o \"xsim.dir/MixColumns_Sim_behav/xsimk\"   \"xsim.dir/MixColumns_Sim_behav/obj/xsim_0.lnx64.o\" \"xsim.dir/MixColumns_Sim_behav/obj/xsim_1.lnx64.o\" \"/cad/xilinx/vivado2017.4/Vivado/2017.4/lib/lnx64.o/librdi_simulator_kernel.so\" \"/cad/xilinx/vivado2017.4/Vivado/2017.4/lib/lnx64.o/librdi_simbridge_kernel.so\"" , 
+    aggregate_nets : 
+    [ 
+    ] 
+} 

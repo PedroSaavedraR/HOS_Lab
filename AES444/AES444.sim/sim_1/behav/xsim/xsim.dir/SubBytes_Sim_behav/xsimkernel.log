@@ -1,0 +1,7 @@
+Running: xsim.dir/SubBytes_Sim_behav/xsimk -simmode gui -wdb SubBytes_Sim_behav.wdb -simrunnum 0 -socket 48319
+Design successfully loaded
+Design Loading Memory Usage: 47580 KB (Peak: 47636 KB)
+Design Loading CPU Usage: 10 ms
+Simulation completed
+Simulation Memory Usage: 129316 KB (Peak: 194852 KB)
+Simulation CPU Usage: 10 ms

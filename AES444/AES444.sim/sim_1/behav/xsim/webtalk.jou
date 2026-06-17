@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Webtalk v2017.4 (64-bit)
+# SW Build 2086221 on Fri Dec 15 20:54:30 MST 2017
+# IP Build 2085800 on Fri Dec 15 22:25:07 MST 2017
+# Start of session at: Wed May 20 10:17:06 2026
+# Process ID: 5647
+# Current directory: /home/hspra009/AES444/AES444.sim/sim_1/behav/xsim
+# Command line: wbtcv -mode batch -source /home/hspra009/AES444/AES444.sim/sim_1/behav/xsim/xsim.dir/AES_Sim_behav/webtalk/xsim_webtalk.tcl -notrace
+# Log file: /home/hspra009/AES444/AES444.sim/sim_1/behav/xsim/webtalk.log
+# Journal file: /home/hspra009/AES444/AES444.sim/sim_1/behav/xsim/webtalk.jou
+#-----------------------------------------------------------
+source /home/hspra009/AES444/AES444.sim/sim_1/behav/xsim/xsim.dir/AES_Sim_behav/webtalk/xsim_webtalk.tcl -notrace

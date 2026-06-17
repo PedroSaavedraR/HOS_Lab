@@ -1,0 +1,7 @@
+Running: xsim.dir/AESRound_behav/xsimk -simmode gui -wdb AESRound_behav.wdb -simrunnum 0 -socket 56877
+Design successfully loaded
+Design Loading Memory Usage: 47652 KB (Peak: 47652 KB)
+Design Loading CPU Usage: 10 ms
+Simulation completed
+Simulation Memory Usage: 129388 KB (Peak: 194924 KB)
+Simulation CPU Usage: 20 ms
