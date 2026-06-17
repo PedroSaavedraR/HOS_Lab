@@ -61,19 +61,13 @@ def ex_3(aes):
 	cand3 = f(cipher_text, faulty_cipher_text, [1, 3, 2, 1], [8, 5, 2, 15])
 	cand4 = f(cipher_text, faulty_cipher_text, [1, 1, 3, 2], [4, 1, 14, 11])
 
-	print(sorted(cand1[0]))
-
 	# concat candidates to last-round-key candidate
-	"""
 	candidates = cand1
 	for i in range(16):
 		candidates[i] += cand2[i] + cand3[i] + cand4[1]
 		candidates[i] = set(candidates[i])
 
-	print(candidates)
-	"""
-
-	
+	print(candidates)	
 
 	# inverse key sched to get to master key candidate
 
@@ -100,11 +94,16 @@ def f(y, y_, coeff_d, indices):
 	candidates = [[] for _ in range(16)]
 
 	for delta in range(1, 16):
-		# cand = [[] for _ in range(16)]
 		cand = []
+		failed = False
 
 		# [2, 1, 1, 3], [0, 13, 10, 7]
+
+		# if one coeff fails, we need to discard the candidates for this delta, 
+		# since all coeffs must hold for the same key candidate
+
 		for coeff, idx in zip(coeff_d, indices):
+			c = []
 			for key in range(16):
 				tmp = y[idx] ^ key
 				tmp = S_inv[tmp]
@@ -113,12 +112,17 @@ def f(y, y_, coeff_d, indices):
 				tmp_ = S_inv[tmp_]
 
 				if g_mul_4(delta, coeff) == tmp ^ tmp_:
-					cand.append(key)
+					c.append(key)
 
-			if not cand:
+			if not c:
+				failed = True
 				break
 
-			candidates[idx] += cand
+			cand.append(c)
+
+		if not failed:
+			for i, idx in enumerate(indices):
+				candidates[idx] += cand[i]
 
 	return candidates
 
