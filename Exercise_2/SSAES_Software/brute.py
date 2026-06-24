@@ -43,8 +43,8 @@ def ex_2(aes):
 	"""
 	pass
 
-
 def ex_3(aes):
+	tic = time.perf_counter()
 	data = [0x0, 0x0, 0x0, 0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0]
 	key = [0xF, 0xE, 0xD, 0xC,0xB,0xA,0x9,0x8,0x7,0x6,0x5,0x4,0x3,0x2,0x1,0x0]
 	aes.Encrypt(data, key)
@@ -62,17 +62,60 @@ def ex_3(aes):
 	cand4 = f(cipher_text, faulty_cipher_text, [1, 1, 3, 2], [4, 1, 14, 11])
 
 	# concat candidates to last-round-key candidate
-	candidates = cand1
-	for i in range(16):
-		candidates[i] += cand2[i] + cand3[i] + cand4[1]
-		candidates[i] = set(candidates[i])
+	print(cand1)
+	print(cand2)
+	print(cand3)
+	print(cand4)
 
-	print(candidates)	
+	ind1 = [0, 13, 10, 7]
+	ind2 = [12, 9, 6, 3]
+	ind3 = [8, 5, 2, 15]
+	ind4 = [4, 1, 14, 11]
+	indices = ind1 + ind2 + ind3 + ind4
 
 	# inverse key sched to get to master key candidate
-
 	# enc plaintext with master key candidate & compare ciphertexts
-	return
+	for key1, val1 in cand1.items():
+		for key2, val2 in cand2.items():
+			for key3, val3 in cand3.items():
+				for key4, val4 in cand4.items():
+
+					tmp_key = [0 for _ in range(16)]
+					vals = val1 + val2 + val3 + val4
+					print(vals)
+					print(indices)
+					exit(1)
+
+	"""
+	for k1 in candidates[0]:
+		for k2 in candidates[1]:
+			for k3 in candidates[2]:
+				for k4 in candidates[3]:
+					for k5 in candidates[4]:
+						for k6 in candidates[5]:
+							for k7 in candidates[6]:
+								for k8 in candidates[7]:
+									for k9 in candidates[8]:
+										for k10 in candidates[9]:
+											for k11 in candidates[10]:
+												for k12 in candidates[11]:
+													for k13 in candidates[12]:
+														for k14 in candidates[13]:
+															for k15 in candidates[14]:
+																for k16 in candidates[15]:
+																	key = [k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16]
+																	print(key)
+																	mkey = aes.ReverseKeySchedule(key, f_round)
+																	aes.Encrypt(data, key)
+																	if cipher_text == aes.m_Data:
+																		print(f"Found key: {key}")
+																		toc = time.perf_counter()
+																		exec_time = toc - tic
+																		print(f"took {exec_time:.6f} seconds")
+																		return
+	"""
+
+					
 
 def g_mul_4(x, y):
 	if (x > 15 or y > 15):
@@ -91,13 +134,11 @@ def g_mul_4(x, y):
 
 def f(y, y_, coeff_d, indices):
 	S_inv = InverseSBOX.InverseSBOX(4)
-	candidates = [[] for _ in range(16)]
+	candidates = dict()
 
 	for delta in range(1, 16):
 		cand = []
 		failed = False
-
-		# [2, 1, 1, 3], [0, 13, 10, 7]
 
 		# if one coeff fails, we need to discard the candidates for this delta, 
 		# since all coeffs must hold for the same key candidate
@@ -114,15 +155,15 @@ def f(y, y_, coeff_d, indices):
 				if g_mul_4(delta, coeff) == tmp ^ tmp_:
 					c.append(key)
 
-			if not c:
+			if len(c) == 0:
 				failed = True
 				break
 
 			cand.append(c)
 
 		if not failed:
-			for i, idx in enumerate(indices):
-				candidates[idx] += cand[i]
+			# print(delta, cand, failed)
+			candidates[delta] = cand
 
 	return candidates
 
