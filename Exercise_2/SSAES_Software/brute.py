@@ -55,66 +55,50 @@ def ex_3(aes):
 	aes.EncryptWithFault(data, key, f_round, fault)
 	faulty_cipher_text = aes.m_Data.copy()
 
-	# find key candidates 
-	cand1 = f(cipher_text, faulty_cipher_text, [2, 1, 1, 3], [0, 13, 10, 7])
-	cand2 = f(cipher_text, faulty_cipher_text, [3, 2, 1, 1], [12, 9, 6, 3])
-	cand3 = f(cipher_text, faulty_cipher_text, [1, 3, 2, 1], [8, 5, 2, 15])
-	cand4 = f(cipher_text, faulty_cipher_text, [1, 1, 3, 2], [4, 1, 14, 11])
-
-	# concat candidates to last-round-key candidate
-	print(cand1)
-	print(cand2)
-	print(cand3)
-	print(cand4)
-
 	ind1 = [0, 13, 10, 7]
 	ind2 = [12, 9, 6, 3]
 	ind3 = [8, 5, 2, 15]
 	ind4 = [4, 1, 14, 11]
-	indices = ind1 + ind2 + ind3 + ind4
 
-	# inverse key sched to get to master key candidate
-	# enc plaintext with master key candidate & compare ciphertexts
-	for key1, val1 in cand1.items():
-		for key2, val2 in cand2.items():
-			for key3, val3 in cand3.items():
-				for key4, val4 in cand4.items():
+	# find key candidates 
+	cand1 = f(cipher_text, faulty_cipher_text, [2, 1, 1, 3], ind1)
+	cand2 = f(cipher_text, faulty_cipher_text, [3, 2, 1, 1], ind2)
+	cand3 = f(cipher_text, faulty_cipher_text, [1, 3, 2, 1], ind3)
+	cand4 = f(cipher_text, faulty_cipher_text, [1, 1, 3, 2], ind4)
 
-					tmp_key = [0 for _ in range(16)]
-					vals = val1 + val2 + val3 + val4
-					print(vals)
-					print(indices)
-					exit(1)
+	# concat candidates to last-round-key candidate
+	# print(cand1) # => ind1
+	# print(cand2) # => ind2
+	# print(cand3) # => ind2
+	# print(cand4) # => ind3
 
-	"""
-	for k1 in candidates[0]:
-		for k2 in candidates[1]:
-			for k3 in candidates[2]:
-				for k4 in candidates[3]:
-					for k5 in candidates[4]:
-						for k6 in candidates[5]:
-							for k7 in candidates[6]:
-								for k8 in candidates[7]:
-									for k9 in candidates[8]:
-										for k10 in candidates[9]:
-											for k11 in candidates[10]:
-												for k12 in candidates[11]:
-													for k13 in candidates[12]:
-														for k14 in candidates[13]:
-															for k15 in candidates[14]:
-																for k16 in candidates[15]:
-																	key = [k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16]
-																	print(key)
-																	mkey = aes.ReverseKeySchedule(key, f_round)
-																	aes.Encrypt(data, key)
-																	if cipher_text == aes.m_Data:
-																		print(f"Found key: {key}")
-																		toc = time.perf_counter()
-																		exec_time = toc - tic
-																		print(f"took {exec_time:.6f} seconds")
-																		return
-	"""
-
+	print(len(cand1), len(cand2), len(cand3), len(cand4))
+	print(len(cand1) * len(cand2) * len(cand3) * len(cand4))
+	
+	ctr = 0
+	for c1 in cand1:
+		for c2 in cand2:
+			for c3 in cand3:
+				for c4 in cand4:
+					ctr += 1
+					key = [0 for _ in range(16)]
+					for c, i in zip(c1, ind1):
+						key[i] = c
+					for c, i in zip(c2, ind2):
+						key[i] = c
+					for c, i in zip(c3, ind3):
+						key[i] = c
+					for c, i in zip(c4, ind4):
+						key[i] = c
+					print(ctr, key)
+					mkey = aes.ReverseKeySchedule(key, f_round)
+					aes.Encrypt(data, mkey)
+					if cipher_text == aes.m_Data:
+						print(f"Found key: {key}")
+						toc = time.perf_counter()
+						exec_time = toc - tic
+						print(f"took {exec_time:.6f} seconds")
+						return
 					
 
 def g_mul_4(x, y):
@@ -134,37 +118,47 @@ def g_mul_4(x, y):
 
 def f(y, y_, coeff_d, indices):
 	S_inv = InverseSBOX.InverseSBOX(4)
-	candidates = dict()
+	candidates = []
 
 	for delta in range(1, 16):
-		cand = []
-		failed = False
+		for k0 in range(16):
+			tmp0 = y[indices[0]] ^ k0
+			tmp0 = S_inv[tmp0]
+			tmp0_ = y_[indices[0]] ^ k0
+			tmp0_ = S_inv[tmp0_]
 
-		# if one coeff fails, we need to discard the candidates for this delta, 
-		# since all coeffs must hold for the same key candidate
+			if g_mul_4(delta, coeff_d[0]) != tmp0 ^ tmp0_:
+				continue
 
-		for coeff, idx in zip(coeff_d, indices):
-			c = []
-			for key in range(16):
-				tmp = y[idx] ^ key
-				tmp = S_inv[tmp]
+			for k1 in range(16):
+				tmp1 = y[indices[1]] ^ k1
+				tmp1 = S_inv[tmp1]
+				tmp1_ = y_[indices[1]] ^ k1
+				tmp1_ = S_inv[tmp1_]
 
-				tmp_ = y_[idx] ^ key
-				tmp_ = S_inv[tmp_]
+				if g_mul_4(delta, coeff_d[1]) != tmp1 ^ tmp1_:
+					continue
 
-				if g_mul_4(delta, coeff) == tmp ^ tmp_:
-					c.append(key)
+				for k2 in range(16):
+					tmp2 = y[indices[2]] ^ k2
+					tmp2 = S_inv[tmp2]
+					tmp2_ = y_[indices[2]] ^ k2
+					tmp2_ = S_inv[tmp2_]
 
-			if len(c) == 0:
-				failed = True
-				break
+					if g_mul_4(delta, coeff_d[2]) != tmp2 ^ tmp2_:
+						continue
 
-			cand.append(c)
+					for k3 in range(16):
+						tmp3 = y[indices[3]] ^ k3
+						tmp3 = S_inv[tmp3]
+						tmp3_ = y_[indices[3]] ^ k3
+						tmp3_ = S_inv[tmp3_]
 
-		if not failed:
-			# print(delta, cand, failed)
-			candidates[delta] = cand
+						if g_mul_4(delta, coeff_d[3]) != tmp3 ^ tmp3_:
+							continue
 
+						candidates.append((k0, k1, k2, k3))
+	
 	return candidates
 
 """
